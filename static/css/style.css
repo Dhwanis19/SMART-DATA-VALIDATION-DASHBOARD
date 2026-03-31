@@ -5,7 +5,6 @@
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
-
 /* ── CSS Variables ────────────────────────────────────────── */
 :root {
   --bg-primary   : #0d0d0d;
@@ -43,7 +42,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Liberation', sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
@@ -719,7 +718,28 @@ body {
   .kpi-grid { grid-template-columns: 1fr 1fr; }
   .navbar-links a span { display: none; }
 }
-
+/* ── Light mode override ──────────────────────────────────── */
+[data-theme="light"] body,
+body[data-theme="light"] {
+  background: #f5f0e8 !important;
+  color: #1a1209 !important;
+}
+[data-theme="light"] .navbar {
+  background: rgba(245,240,232,0.95) !important;
+  border-bottom-color: rgba(249,115,22,0.15) !important;
+}
+[data-theme="light"] .kpi-tile,
+[data-theme="light"] .chart-tile,
+[data-theme="light"] .panel-card,
+[data-theme="light"] .col-stat-card,
+[data-theme="light"] .no-data-state {
+  background: rgba(255,255,255,0.8) !important;
+  border-color: rgba(249,115,22,0.12) !important;
+}
+[data-theme="light"] .kpi-tag,
+[data-theme="light"] .col-stat-label,
+[data-theme="light"] .page-sub,
+[data-theme="light"] .session-meta {
   color: rgba(26,18,9,0.45) !important;
 }
 [data-theme="light"] .kpi-num,
@@ -735,7 +755,7 @@ body {
 [data-theme="light"] .d-table td { color: rgba(26,18,9,0.65) !important; }
 [data-theme="light"] .d-table th { color: rgba(26,18,9,0.35) !important; }
 [data-theme="light"] .f-input {
-  background: rgba(255, 163, 163, 0.9) !important;
+  background: rgba(255,255,255,0.9) !important;
   color: #1a1209 !important;
   border-color: rgba(249,115,22,0.2) !important;
 }

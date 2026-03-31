@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>SmartData — Dashboard</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- CHANGED: Swapped Sora/DM Sans for Inter + Space Grotesk — sharper, less "AI template" feel -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: #120f0a;
+      font-family: 'Inter', sans-serif;
+      background: #0e0b07;
       color: #f0ebe3;
       min-height: 100vh;
     }
@@ -25,13 +26,13 @@
         radial-gradient(ellipse 80% 60% at 50% 50%,  rgba(30,15,5,0.8)     0%, transparent 100%);
     }
 
-    /* navbar */
+    /* ── NAVBAR ── */
     .navbar {
       position: sticky; top: 0; z-index: 100;
       height: 60px;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 28px;
-      background: rgba(18,15,10,0.9);
+      padding: 0 32px;
+      background: rgba(14,11,7,0.92);
       backdrop-filter: blur(24px);
       border-bottom: 1px solid rgba(249,115,22,0.1);
     }
@@ -51,17 +52,16 @@
     }
 
     .nav-logo-text {
-      font-family: 'Sora', sans-serif;
-      font-size: 15px; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 700;
       background: linear-gradient(90deg, #f97316, #f59e0b);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      letter-spacing: -0.02em;
     }
 
-    .nav-right {
-      display: flex; align-items: center; gap: 8px;
-    }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
 
     .nav-btn {
       padding: 7px 14px;
@@ -71,9 +71,10 @@
       color: rgba(240,235,227,0.6);
       font-size: 12px; font-weight: 500;
       cursor: pointer; transition: all 0.2s;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       text-decoration: none;
       display: inline-flex; align-items: center; gap: 6px;
+      letter-spacing: -0.01em;
     }
 
     .nav-btn:hover {
@@ -93,27 +94,26 @@
       transform: translateY(-1px);
     }
 
-    /* main layout */
+    /* ── MAIN LAYOUT ── */
     .main-wrap {
       position: relative; z-index: 1;
-      max-width: 1280px; margin: 0 auto;
-      padding: 28px 28px 60px;
+      max-width: 1320px; margin: 0 auto;
+      padding: 32px 32px 80px;
     }
 
-    /* page header */
+    /* ── PAGE HEADER ── */
     .page-header {
       display: flex; align-items: flex-start;
       justify-content: space-between;
-      margin-bottom: 28px; flex-wrap: wrap; gap: 16px;
+      margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
     }
 
-    .page-header-left {}
-
     .page-eyebrow {
-      font-size: 11px; font-weight: 500;
-      color: #f97316; letter-spacing: 0.08em;
-      text-transform: uppercase; margin-bottom: 6px;
+      font-size: 10px; font-weight: 600;
+      color: #f97316; letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 8px;
       display: flex; align-items: center; gap: 6px;
+      font-family: 'Inter', sans-serif;
     }
 
     .eyebrow-dot {
@@ -127,10 +127,12 @@
       50%      { opacity:.4; transform:scale(0.7); }
     }
 
+    /* CHANGED: Bigger, tighter heading — more editorial, less template */
     .page-title {
-      font-family: 'Sora', sans-serif;
-      font-size: 26px; font-weight: 600;
-      color: #f0ebe3; line-height: 1.2;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px; font-weight: 700;
+      color: #f0ebe3; line-height: 1.1;
+      letter-spacing: -0.03em;
     }
 
     .page-title span {
@@ -141,11 +143,12 @@
     }
 
     .page-sub {
-      font-size: 12px; color: rgba(240,235,227,0.4);
-      margin-top: 5px;
+      font-size: 12px; color: rgba(240,235,227,0.38);
+      margin-top: 6px; letter-spacing: 0.01em;
+      font-weight: 400;
     }
 
-    /* no data state */
+    /* ── NO DATA ── */
     .no-data-state {
       text-align: center; padding: 80px 24px;
       background: rgba(255,255,255,0.02);
@@ -156,8 +159,9 @@
     .no-data-icon { font-size: 52px; margin-bottom: 16px; }
 
     .no-data-title {
-      font-family: 'Sora', sans-serif;
-      font-size: 20px; font-weight: 600; margin-bottom: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 8px;
     }
 
     .no-data-sub {
@@ -165,58 +169,65 @@
       margin-bottom: 24px;
     }
 
-    /* KPI strip */
+    /* ── KPI STRIP ── */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px,1fr));
-      gap: 14px; margin-bottom: 24px;
+      /* CHANGED: fixed 6-col grid so all tiles are exactly equal width */
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px; margin-bottom: 28px;
     }
 
     .kpi-tile {
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 14px; padding: 18px 16px;
+      border-radius: 14px; padding: 20px 18px;
       position: relative; overflow: hidden;
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease,
+                  box-shadow 0.25s ease;
       cursor: default;
     }
 
     .kpi-tile:hover {
       background: rgba(249,115,22,0.06);
-      border-color: rgba(249,115,22,0.2);
-      transform: translateY(-2px);
+      border-color: rgba(249,115,22,0.22);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
     }
 
     .kpi-tile::after {
       content: '';
-      position: absolute; bottom: -10px; right: -10px;
-      width: 55px; height: 55px;
-      background: radial-gradient(circle, rgba(249,115,22,0.12), transparent 70%);
+      position: absolute; bottom: -12px; right: -12px;
+      width: 60px; height: 60px;
+      background: radial-gradient(circle, rgba(249,115,22,0.1), transparent 70%);
       border-radius: 50%;
     }
 
+    /* CHANGED: Smaller uppercase label — more data-dashboard feel */
     .kpi-tag {
-      font-size: 10px; font-weight: 500;
-      color: rgba(240,235,227,0.35);
-      text-transform: uppercase; letter-spacing: 0.07em;
-      margin-bottom: 10px;
+      font-size: 9px; font-weight: 600;
+      color: rgba(240,235,227,0.32);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 10px; font-family: 'Inter', sans-serif;
     }
 
+    /* CHANGED: Larger number for visual hierarchy punch */
     .kpi-num {
-      font-family: 'Sora', sans-serif;
-      font-size: 26px; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px; font-weight: 700;
       color: #f0ebe3; line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      letter-spacing: -0.03em;
     }
 
     .kpi-hint {
-      font-size: 11px; color: #f97316; font-weight: 500;
+      font-size: 10px; color: #f97316; font-weight: 500;
+      letter-spacing: 0.01em;
     }
 
-    /* action strip */
+    /* ── ACTION STRIP ── */
     .action-strip {
       display: flex; gap: 8px;
-      flex-wrap: wrap; margin-bottom: 24px;
+      flex-wrap: wrap; margin-bottom: 28px;
     }
 
     .act-btn {
@@ -224,11 +235,12 @@
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 9px;
-      color: rgba(240,235,227,0.65);
+      color: rgba(240,235,227,0.6);
       font-size: 12px; font-weight: 500;
       cursor: pointer; transition: all 0.2s;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       display: inline-flex; align-items: center; gap: 7px;
+      letter-spacing: -0.01em;
     }
 
     .act-btn:hover, .act-btn.active {
@@ -237,69 +249,104 @@
       color: #f97316;
     }
 
-    /* section headers */
+    /* ── SECTION HEADS ── */
     .sec-head {
       display: flex; align-items: center; gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
+    /* CHANGED: Bigger section title with tighter tracking */
     .sec-title {
-      font-family: 'Sora', sans-serif;
-      font-size: 15px; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px; font-weight: 600;
       color: #f0ebe3; white-space: nowrap;
+      letter-spacing: -0.02em;
     }
 
     .sec-line {
       flex: 1; height: 1px;
-      background: linear-gradient(90deg, rgba(249,115,22,0.2), transparent);
+      background: linear-gradient(90deg, rgba(249,115,22,0.18), transparent);
     }
 
-    /* charts grid */
+    /* ── CHARTS GRID ── */
+    /* CHANGED: strict 3-col equal grid — no auto-fit so sizes stay uniform */
     .charts-area {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px,1fr));
-      gap: 18px; margin-bottom: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px; margin-bottom: 28px;
     }
 
     .chart-tile {
       background: rgba(255,255,255,0.025);
       border: 1px solid rgba(255,255,255,0.07);
       border-radius: 16px; overflow: hidden;
-      transition: all 0.25s ease;
+      /* CHANGED: smooth multi-property transition for professional feel */
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      /* CHANGED: enter animation via class added by JS */
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    /* triggered by JS after chart tiles are injected */
+    .chart-tile.visible {
+      animation: chartReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes chartReveal {
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .chart-tile:hover {
-      border-color: rgba(249,115,22,0.2);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      border-color: rgba(249,115,22,0.25);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5),
+                  0 0 0 1px rgba(249,115,22,0.08);
+      transform: translateY(-3px) scale(1.005);
     }
 
     .chart-tile-head {
       display: flex; align-items: center;
       justify-content: space-between;
-      padding: 14px 16px 10px;
+      padding: 14px 16px 12px;
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 
+    /* CHANGED: slightly larger chart label */
     .chart-tile-title {
-      font-size: 13px; font-weight: 500;
-      color: #f0ebe3;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: #f0ebe3; letter-spacing: -0.01em;
     }
 
     .chart-type-tag {
-      font-size: 10px; font-weight: 500;
+      font-size: 10px; font-weight: 600;
       padding: 3px 9px; border-radius: 20px;
       background: rgba(249,115,22,0.1);
       color: #f97316;
       border: 1px solid rgba(249,115,22,0.2);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
 
-    .chart-tile-body { padding: 12px; }
+    .chart-tile-body { padding: 14px; }
 
+    /* CHANGED: fixed height so all chart images are same height — key for symmetry */
     .chart-tile-body img {
-      width: 100%; border-radius: 8px; display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      /* CHANGED: subtle image reveal animation */
+      animation: imgFadeIn 0.4s ease forwards;
     }
 
-    /* col stats grid */
+    @keyframes imgFadeIn {
+      from { opacity: 0; filter: blur(4px); }
+      to   { opacity: 1; filter: blur(0);   }
+    }
+
+    /* ── COL STATS ── */
     .col-stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
@@ -316,6 +363,7 @@
     .col-stat-card:hover {
       border-color: rgba(249,115,22,0.2);
       background: rgba(249,115,22,0.04);
+      transform: translateY(-2px);
     }
 
     .col-stat-name {
@@ -323,6 +371,8 @@
       color: #f97316; margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.01em;
     }
 
     .col-stat-row {
@@ -339,7 +389,7 @@
       color: #f0ebe3;
     }
 
-    /* data table */
+    /* ── DATA TABLE ── */
     .table-wrap { overflow-x: auto; }
 
     .d-table {
@@ -351,9 +401,10 @@
       padding: 10px 14px; text-align: left;
       font-size: 10px; font-weight: 600;
       color: rgba(240,235,227,0.3);
-      text-transform: uppercase; letter-spacing: 0.07em;
+      text-transform: uppercase; letter-spacing: 0.08em;
       border-bottom: 1px solid rgba(255,255,255,0.06);
       white-space: nowrap;
+      font-family: 'Inter', sans-serif;
     }
 
     .d-table td {
@@ -368,7 +419,7 @@
       color: #f0ebe3;
     }
 
-    /* panel cards */
+    /* ── PANELS ── */
     .panel-card {
       background: rgba(255,255,255,0.025);
       border: 1px solid rgba(255,255,255,0.07);
@@ -377,9 +428,10 @@
     }
 
     .panel-title {
-      font-family: 'Sora', sans-serif;
-      font-size: 13px; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 600;
       color: #f0ebe3; margin-bottom: 4px;
+      letter-spacing: -0.01em;
     }
 
     .panel-sub {
@@ -387,9 +439,7 @@
       margin-bottom: 16px;
     }
 
-    .clean-btns {
-      display: flex; gap: 8px; flex-wrap: wrap;
-    }
+    .clean-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .filter-grid {
       display: grid;
@@ -405,7 +455,7 @@
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 8px; padding: 9px 12px;
       color: #f0ebe3; font-size: 12px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       outline: none; width: 100%;
       transition: all 0.2s;
     }
@@ -415,7 +465,7 @@
       background: rgba(249,115,22,0.05);
     }
 
-    /* sessions list */
+    /* ── SESSIONS ── */
     .session-item {
       display: flex; align-items: center;
       justify-content: space-between;
@@ -432,7 +482,8 @@
 
     .session-name {
       font-size: 13px; font-weight: 500;
-      color: #f0ebe3;
+      color: #f0ebe3; font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.01em;
     }
 
     .session-meta {
@@ -441,14 +492,16 @@
     }
 
     .tag-pill {
-      font-size: 10px; font-weight: 500;
+      font-size: 10px; font-weight: 600;
       padding: 3px 10px; border-radius: 20px;
       background: rgba(249,115,22,0.1);
       color: #f97316;
       border: 1px solid rgba(249,115,22,0.2);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
     }
 
-    /* result messages */
+    /* ── RESULT MESSAGES ── */
     .result-msg {
       font-size: 12px; color: rgba(240,235,227,0.5);
       margin-top: 12px; padding: 10px 14px;
@@ -456,7 +509,7 @@
       border-radius: 8px; border-left: 3px solid #f97316;
     }
 
-    /* toast */
+    /* ── TOAST ── */
     .toast-container {
       position: fixed; top: 72px; right: 20px;
       z-index: 9999; display: flex;
@@ -469,8 +522,8 @@
       backdrop-filter: blur(16px);
       min-width: 240px;
       display: flex; align-items: center; gap: 8px;
-      animation: toast-in 0.3s ease;
-      font-family: 'DM Sans', sans-serif;
+      animation: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: 'Inter', sans-serif;
     }
 
     .toast.success {
@@ -478,13 +531,11 @@
       border: 1px solid rgba(34,197,94,0.25);
       color: #86efac;
     }
-
     .toast.error {
       background: rgba(239,68,68,0.12);
       border: 1px solid rgba(239,68,68,0.25);
       color: #fca5a5;
     }
-
     .toast.info {
       background: rgba(249,115,22,0.12);
       border: 1px solid rgba(249,115,22,0.25);
@@ -496,11 +547,11 @@
       to   { transform: translateX(0);    opacity: 1; }
     }
 
-    /* fade-in animation */
+    /* ── STAGGER FADE-UP ── */
     .fade-up {
       opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUp 0.5s ease forwards;
+      transform: translateY(18px);
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes fadeUp {
@@ -508,21 +559,27 @@
     }
 
     .delay-1 { animation-delay: 0.05s; }
-    .delay-2 { animation-delay: 0.10s; }
-    .delay-3 { animation-delay: 0.15s; }
-    .delay-4 { animation-delay: 0.20s; }
-    .delay-5 { animation-delay: 0.25s; }
-    .delay-6 { animation-delay: 0.30s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.24s; }
+    .delay-5 { animation-delay: 0.30s; }
+    .delay-6 { animation-delay: 0.36s; }
 
     .hidden { display: none !important; }
 
-    /* responsive */
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .charts-area { grid-template-columns: repeat(2, 1fr); }
+      .kpi-strip   { grid-template-columns: repeat(3, 1fr); }
+    }
+
     @media (max-width: 768px) {
-      .main-wrap { padding: 20px 16px 40px; }
-      .kpi-strip { grid-template-columns: repeat(2,1fr); }
+      .main-wrap   { padding: 20px 16px 40px; }
       .charts-area { grid-template-columns: 1fr; }
+      .kpi-strip   { grid-template-columns: repeat(2, 1fr); }
       .filter-grid { grid-template-columns: 1fr 1fr; }
       .page-header { flex-direction: column; }
+      .page-title  { font-size: 24px; }
     }
   </style>
 </head>
@@ -538,8 +595,8 @@
     <span class="nav-logo-text">SmartData</span>
   </a>
   <div class="nav-right">
-    <a href="/"           class="nav-btn">Home</a>
-    <a href="/dashboard"  class="nav-btn" style="color:#f97316;border-color:rgba(249,115,22,0.25)">Dashboard</a>
+    <a href="/"          class="nav-btn">Home</a>
+    <a href="/dashboard" class="nav-btn" style="color:#f97316;border-color:rgba(249,115,22,0.25)">Dashboard</a>
     <button onclick="toggleTheme()" id="themeToggle"
             class="nav-btn" style="border:none;font-size:15px;padding:7px 10px">☀️</button>
   </div>
@@ -583,27 +640,15 @@
   <div id="dashContent" class="hidden">
 
     <!-- KPI strip -->
-    <div class="kpi-strip" id="kpiStrip">
-      <!-- filled by JS -->
-    </div>
+    <div class="kpi-strip" id="kpiStrip"></div>
 
     <!-- action strip -->
     <div class="action-strip fade-up delay-2" id="actionStrip">
-      <button class="act-btn active" onclick="loadCharts()">
-        📊 Generate Charts
-      </button>
-      <button class="act-btn" onclick="togglePanel('cleanPanel')">
-        🧹 Clean Data
-      </button>
-      <button class="act-btn" onclick="togglePanel('filterPanel')">
-        🔍 Filter Data
-      </button>
-      <button class="act-btn" onclick="loadPreview()">
-        👁 Data Preview
-      </button>
-      <button class="act-btn" onclick="loadSessions()">
-        📋 Past Sessions
-      </button>
+      <button class="act-btn active" onclick="loadCharts()">📊 Generate Charts</button>
+      <button class="act-btn" onclick="togglePanel('cleanPanel')">🧹 Clean Data</button>
+      <button class="act-btn" onclick="togglePanel('filterPanel')">🔍 Filter Data</button>
+      <button class="act-btn" onclick="loadPreview()">👁 Data Preview</button>
+      <button class="act-btn" onclick="loadSessions()">📋 Past Sessions</button>
     </div>
 
     <!-- clean panel -->
@@ -611,15 +656,9 @@
       <div class="panel-title">🧹 Data Cleaning</div>
       <div class="panel-sub">Choose how to handle missing values in your dataset</div>
       <div class="clean-btns">
-        <button class="act-btn" onclick="cleanData('mean')">
-          Fill with Mean
-        </button>
-        <button class="act-btn" onclick="cleanData('median')">
-          Fill with Median
-        </button>
-        <button class="act-btn" onclick="cleanData('drop')">
-          Drop Null Rows
-        </button>
+        <button class="act-btn" onclick="cleanData('mean')">Fill with Mean</button>
+        <button class="act-btn" onclick="cleanData('median')">Fill with Median</button>
+        <button class="act-btn" onclick="cleanData('drop')">Drop Null Rows</button>
       </div>
       <div id="cleanResult"></div>
     </div>
@@ -631,8 +670,7 @@
       <div class="filter-grid">
         <div class="f-group">
           <label class="f-label">Column name</label>
-          <input type="text" id="filterColumn"
-                 class="f-input" placeholder="e.g. age"/>
+          <input type="text" id="filterColumn" class="f-input" placeholder="e.g. age"/>
         </div>
         <div class="f-group">
           <label class="f-label">Operator</label>
@@ -645,15 +683,11 @@
         </div>
         <div class="f-group">
           <label class="f-label">Value</label>
-          <input type="text" id="filterValue"
-                 class="f-input" placeholder="search value"/>
+          <input type="text" id="filterValue" class="f-input" placeholder="search value"/>
         </div>
         <button class="nav-btn primary"
-                style="padding:9px 18px;border-radius:8px;
-                       font-size:12px;white-space:nowrap"
-                onclick="applyFilter()">
-          Apply
-        </button>
+                style="padding:9px 18px;border-radius:8px;font-size:12px;white-space:nowrap"
+                onclick="applyFilter()">Apply</button>
       </div>
       <div id="filterResult"></div>
     </div>
@@ -664,9 +698,7 @@
         <div class="sec-title">Visualizations</div>
         <div class="sec-line"></div>
       </div>
-      <div class="charts-area" id="chartsGrid">
-        <!-- filled by JS -->
-      </div>
+      <div class="charts-area" id="chartsGrid"></div>
     </div>
 
     <!-- column stats -->
@@ -675,9 +707,7 @@
         <div class="sec-title">Column Statistics</div>
         <div class="sec-line"></div>
       </div>
-      <div class="col-stats-grid" id="colStatsGrid">
-        <!-- filled by JS -->
-      </div>
+      <div class="col-stats-grid" id="colStatsGrid"></div>
     </div>
 
     <!-- data preview -->
@@ -699,9 +729,7 @@
         <div class="sec-title">Processing History</div>
         <div class="sec-line"></div>
       </div>
-      <div class="panel-card" id="sessionList">
-        <!-- filled by JS -->
-      </div>
+      <div class="panel-card" id="sessionList"></div>
     </div>
 
   </div>
@@ -724,17 +752,19 @@ function showToast(msg, type='info') {
 
 // ── Theme ─────────────────────────────────────────────────────
 function toggleTheme() {
-  const curr = localStorage.getItem('theme') || 'dark';
+  const curr = document.body.getAttribute('data-theme') || 'dark';
   const next = curr === 'dark' ? 'light' : 'dark';
+  document.body.setAttribute('data-theme', next);
   localStorage.setItem('theme', next);
-  document.getElementById('themeToggle').textContent =
-    next === 'dark' ? '☀️' : '🌙';
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
 }
 
 // ── On load ───────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
   const saved = localStorage.getItem('theme') || 'dark';
-  const btn   = document.getElementById('themeToggle');
+  document.body.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeToggle');
   if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
 
   const raw = localStorage.getItem('dashboardData');
@@ -768,7 +798,6 @@ function loadDashboard(data) {
   const stats   = data.stats   || data;
   const summary = data.summary || {};
 
-  // subtitle
   const sub = document.getElementById('dashSubtitle');
   if (sub && summary.filename) {
     sub.textContent =
@@ -782,22 +811,22 @@ function loadDashboard(data) {
 
 // ── KPI strip ─────────────────────────────────────────────────
 function buildKPIs(stats, summary) {
-  const cs     = stats.column_stats || {};
-  const first  = Object.keys(cs)[0];
-  const fs     = first ? cs[first] : {};
+  const cs    = stats.column_stats || {};
+  const first = Object.keys(cs)[0];
+  const fs    = first ? cs[first] : {};
 
   const tiles = [
-    { tag:'Total rows',    num: stats.total_rows    || summary.rows            || '—', hint:'records'      },
-    { tag:'Columns',       num: stats.total_cols    || summary.column_count    || '—', hint:'fields'       },
-    { tag:'Numeric cols',  num: stats.numeric_cols  || '—',                            hint:'analysed'     },
-    { tag:'Mean',          num: fs.mean  != null ? fs.mean  : '—',                    hint: first||'—'    },
-    { tag:'Median',        num: fs.median!= null ? fs.median: '—',                    hint:'central value' },
-    { tag:'Std deviation', num: fs.std_dev!=null? fs.std_dev:'—',                     hint:'spread'       },
+    { tag:'Total rows',    num: stats.total_rows   || summary.rows         || '—', hint:'records'       },
+    { tag:'Columns',       num: stats.total_cols   || summary.column_count || '—', hint:'fields'        },
+    { tag:'Numeric cols',  num: stats.numeric_cols || '—',                          hint:'analysed'      },
+    { tag:'Mean',          num: fs.mean   != null  ? fs.mean   : '—',              hint: first || '—'  },
+    { tag:'Median',        num: fs.median != null  ? fs.median : '—',              hint:'central value' },
+    { tag:'Std deviation', num: fs.std_dev!= null  ? fs.std_dev: '—',              hint:'spread'        },
   ];
 
   const strip = document.getElementById('kpiStrip');
-  strip.innerHTML = tiles.map((t,i) => `
-    <div class="kpi-tile fade-up delay-${i+1}">
+  strip.innerHTML = tiles.map((t, i) => `
+    <div class="kpi-tile fade-up delay-${i + 1}">
       <div class="kpi-tag">${t.tag}</div>
       <div class="kpi-num">${t.num}</div>
       <div class="kpi-hint">${t.hint}</div>
@@ -813,7 +842,7 @@ function buildColStats(stats) {
   document.getElementById('colStatsSection').classList.remove('hidden');
   const grid = document.getElementById('colStatsGrid');
 
-  grid.innerHTML = Object.entries(cs).map(([col,s]) => `
+  grid.innerHTML = Object.entries(cs).map(([col, s]) => `
     <div class="col-stat-card">
       <div class="col-stat-name">📊 ${col}</div>
       ${sr('Mean',     s.mean)}
@@ -851,6 +880,7 @@ async function loadCharts() {
   }
 }
 
+// CHANGED: staggered reveal animation on each chart tile
 function buildCharts(charts) {
   if (!charts) return;
   const section = document.getElementById('chartsSection');
@@ -865,16 +895,22 @@ function buildCharts(charts) {
   grid.innerHTML = Object.entries(charts).map(([type, c]) => {
     if (!c || !c.chart) return '';
     return `
-      <div class="chart-tile">
+      <div class="chart-tile" data-type="${type}">
         <div class="chart-tile-head">
-          <div class="chart-tile-title">${labels[type]||type}</div>
+          <div class="chart-tile-title">${labels[type] || type}</div>
           <span class="chart-type-tag">${type}</span>
         </div>
         <div class="chart-tile-body">
-          <img src="data:image/png;base64,${c.chart}" alt="${type}"/>
+          <img src="data:image/png;base64,${c.chart}" alt="${type}" loading="lazy"/>
         </div>
       </div>`;
   }).join('');
+
+  // staggered entrance — each tile gets .visible with a delay
+  const tiles = grid.querySelectorAll('.chart-tile');
+  tiles.forEach((tile, i) => {
+    setTimeout(() => tile.classList.add('visible'), i * 90);
+  });
 }
 
 // ── Preview ───────────────────────────────────────────────────
@@ -891,11 +927,9 @@ async function loadPreview() {
     const tbl  = document.getElementById('previewTable');
 
     tbl.innerHTML = `
-      <thead>
-        <tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>
-      </thead>
+      <thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
       <tbody>
-        ${rows.map(r=>`<tr>${cols.map(c=>`<td>${r[c]??''}</td>`).join('')}</tr>`).join('')}
+        ${rows.map(r => `<tr>${cols.map(c => `<td>${r[c] ?? ''}</td>`).join('')}</tr>`).join('')}
       </tbody>`;
     showToast(`${rows.length} rows shown`, 'success');
   } catch(e) { showToast('Preview failed', 'error'); }
@@ -912,9 +946,9 @@ async function cleanData(strategy) {
   showToast(`Cleaning — ${strategy} strategy...`, 'info');
   try {
     const res  = await fetch(`${API}/api/clean`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({strategy})
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ strategy })
     });
     const data = await res.json();
     const r    = data.result || data;
@@ -934,15 +968,13 @@ async function applyFilter() {
   const column   = document.getElementById('filterColumn')?.value.trim();
   const operator = document.getElementById('filterOperator')?.value;
   const value    = document.getElementById('filterValue')?.value.trim();
-  if (!column || !value) {
-    showToast('Enter column and value!', 'error'); return;
-  }
+  if (!column || !value) { showToast('Enter column and value!', 'error'); return; }
   showToast('Filtering...', 'info');
   try {
     const res  = await fetch(`${API}/api/filter`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({column, operator, value})
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ column, operator, value })
     });
     const data = await res.json();
     const el   = document.getElementById('filterResult');
@@ -969,8 +1001,7 @@ async function loadSessions() {
     const res  = await fetch(`${API}/api/sessions`);
     const data = await res.json();
     if (!data.sessions?.length) {
-      list.innerHTML =
-        '<div style="font-size:13px;color:rgba(240,235,227,0.35)">No sessions recorded yet</div>';
+      list.innerHTML = '<div style="font-size:13px;color:rgba(240,235,227,0.35)">No sessions recorded yet</div>';
       return;
     }
     list.innerHTML = data.sessions.map(s => `
@@ -978,13 +1009,13 @@ async function loadSessions() {
         <div style="display:flex;align-items:center">
           <div class="session-dot"></div>
           <div>
-            <div class="session-name">${s.filename||'unnamed'}</div>
+            <div class="session-name">${s.filename || 'unnamed'}</div>
             <div class="session-meta">
               ${s.rows||0} rows · ${s.column_count||0} cols · ${s.processed_at||''}
             </div>
           </div>
         </div>
-        <span class="tag-pill">${(s.id||'').slice(-6)||'—'}</span>
+        <span class="tag-pill">${(s.id||'').slice(-6) || '—'}</span>
       </div>`
     ).join('');
     showToast(`${data.total} sessions loaded`, 'info');
@@ -1011,5 +1042,3 @@ async function downloadReport() {
 </script>
 </body>
 </html>
-```
-
