@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Data Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header>
+      <div class="logo">⬡ SmartData</div>
+      <p class="tagline">Data Processing & Validation Dashboard</p>
+    </header>
+
+    <main class="card">
+      <h2 class="section-title">User Registration & Dataset Upload</h2>
+
+      <div id="global-error" class="alert alert-error hidden"></div>
+      <div id="global-success" class="alert alert-success hidden"></div>
+
+      <form id="main-form" enctype="multipart/form-data">
+        <div class="form-grid">
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Rahul Sharma" />
+            <span class="field-err" id="err-name"></span>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="text" id="email" placeholder="user@example.com" />
+            <span class="field-err" id="err-email"></span>
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="text" id="phone" placeholder="9876543210" />
+            <span class="field-err" id="err-phone"></span>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Min 8 chars, 1 upper, 1 digit, 1 special" />
+            <span class="field-err" id="err-password"></span>
+          </div>
+        </div>
+
+        <div class="field upload-field">
+          <label>Dataset (CSV or JSON) — optional</label>
+          <input type="file" id="dataset" accept=".csv,.json" />
+          <span class="hint">Leave blank to use a built-in sample dataset.</span>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary">
+          <span id="btn-text">Process & Analyse</span>
+          <span id="btn-loader" class="spinner hidden"></span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Results section (hidden until data returns) -->
+    <section id="results" class="hidden">
+      <h2 class="section-title">Analysis Results</h2>
+
+      <div class="results-grid">
+        <div class="card stat-card" id="stat-block"></div>
+        <div class="card chart-card">
+          <canvas id="bar-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="card chart-card">
+          <canvas id="line-chart"></canvas>
+        </div>
+        <div class="card" id="concurrent-block"></div>
+      </div>
+    </section>
+
+    <footer>Built with Python · Flask · NumPy · Pandas · Chart.js</footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>

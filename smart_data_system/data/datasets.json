@@ -1,0 +1,440 @@
+[
+  {
+    "timestamp": "2026-03-26T21:57:24.637637",
+    "user": {
+      "name": "Dhwani Shah",
+      "email": "shahdhwaniiieee@gmail.com",
+      "phone": "8003887010"
+    },
+    "stats": {
+      "Unit Price": {
+        "mean": 2795.8208,
+        "median": 2299.0,
+        "std": 1774.4221,
+        "min": 299.0,
+        "max": 8999.0,
+        "count": 346
+      },
+      "Qty": {
+        "mean": 1.1821,
+        "median": 1.0,
+        "std": 0.5626,
+        "min": -1.0,
+        "max": 5.0,
+        "count": 346
+      },
+      "Total": {
+        "mean": 2958.9277,
+        "median": 2399.0,
+        "std": 1689.7458,
+        "min": 699.0,
+        "max": 8999.0,
+        "count": 346
+      },
+      "Disc %": {
+        "mean": 9.7399,
+        "median": 0.0,
+        "std": 13.5553,
+        "min": 0.0,
+        "max": 40.0,
+        "count": 346
+      },
+      "_running_sample": [
+        {
+          "count": 1,
+          "running_mean": 1299.0,
+          "latest": 1299
+        },
+        {
+          "count": 2,
+          "running_mean": 1899.0,
+          "latest": 2499
+        },
+        {
+          "count": 3,
+          "running_mean": 1899.0,
+          "latest": 1899
+        },
+        {
+          "count": 4,
+          "running_mean": 2299.0,
+          "latest": 3499
+        },
+        {
+          "count": 5,
+          "running_mean": 1999.0,
+          "latest": 799
+        }
+      ],
+      "_sample_rows": [
+        {
+          "Order ID": "UT-100001",
+          "Order Date": "2024-10-01",
+          "Customer ID": "CUST_10001",
+          "Type": "New",
+          "SKU": "TOP-CAS-M",
+          "Category": "Tops",
+          "Product Name": "Classic Cotton Tee",
+          "Unit Price": 1299,
+          "Qty": 2,
+          "Total": 2598,
+          "Discount Code": null,
+          "Disc %": 0,
+          "Payment": "UPI",
+          "Source": "Website",
+          "City": "Mumbai",
+          "State": "Maharashtra",
+          "Warehouse": "Mumbai",
+          "Del Date": "2024-10-05",
+          "Status": "Delivered",
+          "Return?": "No",
+          "Reason": null,
+          "Ret Rec": null,
+          "Refund": "Not Applicable"
+        },
+        {
+          "Order ID": "UT-100002",
+          "Order Date": "2024-10-01",
+          "Customer ID": "CUST_10002",
+          "Type": "Returning",
+          "SKU": "DRS-FRM-S",
+          "Category": "Dresses",
+          "Product Name": "Floral Midi Dress",
+          "Unit Price": 2499,
+          "Qty": 1,
+          "Total": 2499,
+          "Discount Code": "DIWALI20",
+          "Disc %": 20,
+          "Payment": "Credit Card",
+          "Source": "Mobile App",
+          "City": "Delhi",
+          "State": "Delhi",
+          "Warehouse": "Delhi",
+          "Del Date": "2024-10-04",
+          "Status": "Delivered",
+          "Return?": "Yes",
+          "Reason": "Size Issue",
+          "Ret Rec": "2024-10-15",
+          "Refund": "Processed"
+        },
+        {
+          "Order ID": "UT-100003",
+          "Order Date": "2024-01-10",
+          "Customer ID": "CUST_10003",
+          "Type": "new",
+          "SKU": "BOT-JNS-L",
+          "Category": "Bottoms",
+          "Product Name": "Slim Fit Jeans",
+          "Unit Price": 1899,
+          "Qty": 1,
+          "Total": 1899,
+          "Discount Code": null,
+          "Disc %": 0,
+          "Payment": "COD",
+          "Source": "Website",
+          "City": "Bangalore",
+          "State": "Karnataka",
+          "Warehouse": "Bangalore",
+          "Del Date": "2024-10-06",
+          "Status": "Delivered",
+          "Return?": "No",
+          "Reason": null,
+          "Ret Rec": null,
+          "Refund": "Not Applicable"
+        },
+        {
+          "Order ID": "UT-100004",
+          "Order Date": "2024-10-01",
+          "Customer ID": "CUST_10004",
+          "Type": "New",
+          "SKU": "OUT-JKT-XL",
+          "Category": "Outerwear",
+          "Product Name": "Denim Jacket",
+          "Unit Price": 3499,
+          "Qty": 1,
+          "Total": 3499,
+          "Discount Code": "FIRST15",
+          "Disc %": 15,
+          "Payment": "Debit Card",
+          "Source": "Instagram Shop",
+          "City": "Chennai",
+          "State": "Tamil Nadu",
+          "Warehouse": "Mumbai",
+          "Del Date": "2024-10-08",
+          "Status": "Delivered",
+          "Return?": "Yes",
+          "Reason": "Quality Defect",
+          "Ret Rec": "2024-10-20",
+          "Refund": "Processed"
+        },
+        {
+          "Order ID": "UT-100005",
+          "Order Date": "2024-10-01",
+          "Customer ID": "CUST_10001",
+          "Type": "New",
+          "SKU": "ACC-SCF-OS",
+          "Category": "Accessories",
+          "Product Name": "Silk Scarf",
+          "Unit Price": 799,
+          "Qty": 3,
+          "Total": 2397,
+          "Discount Code": null,
+          "Disc %": 0,
+          "Payment": "UPI",
+          "Source": "Website",
+          "City": "Mumbai",
+          "State": "Maharashtra",
+          "Warehouse": "Mumbai",
+          "Del Date": "2024-10-06",
+          "Status": "Delivered",
+          "Return?": "No",
+          "Reason": null,
+          "Ret Rec": null,
+          "Refund": "Not Applicable"
+        }
+      ],
+      "_chunk_count": 4
+    }
+  },
+  {
+    "timestamp": "2026-03-26T21:57:57.052395",
+    "user": {
+      "name": "Dhwani Shah",
+      "email": "shahdhwaniiieee@gmail.com",
+      "phone": "8003887010"
+    },
+    "stats": {
+      "error": "No numeric columns found."
+    }
+  },
+  {
+    "timestamp": "2026-03-26T21:58:40.322888",
+    "user": {
+      "name": "Dhwani Shah",
+      "email": "shahdhwaniiieee@gmail.com",
+      "phone": "8003887010"
+    },
+    "stats": {
+      "error": "No numeric columns found."
+    }
+  },
+  {
+    "timestamp": "2026-03-26T21:58:53.685534",
+    "user": {
+      "name": "Dhwani Shah",
+      "email": "shahdhwaniiieee@gmail.com",
+      "phone": "8003887010"
+    },
+    "stats": {
+      "Unit Price": {
+        "mean": 2795.8208,
+        "median": 2299.0,
+        "std": 1774.4221,
+        "min": 299.0,
+        "max": 8999.0,
+        "count": 346
+      },
+      "Qty": {
+        "mean": 1.1821,
+        "median": 1.0,
+        "std": 0.5626,
+        "min": -1.0,
+        "max": 5.0,
+        "count": 346
+      },
+      "Total": {
+        "mean": 2958.9277,
+        "median": 2399.0,
+        "std": 1689.7458,
+        "min": 699.0,
+        "max": 8999.0,
+        "count": 346
+      },
+      "Disc %": {
+        "mean": 9.7399,
+        "median": 0.0,
+        "std": 13.5553,
+        "min": 0.0,
+        "max": 40.0,
+        "count": 346
+      },
+      "_running_sample": [
+        {
+          "count": 1,
+          "running_mean": 1299.0,
+          "latest": 1299
+        },
+        {
+          "count": 2,
+          "running_mean": 1899.0,
+          "latest": 2499
+        },
+        {
+          "count": 3,
+          "running_mean": 1899.0,
+          "latest": 1899
+        },
+        {
+          "count": 4,
+          "running_mean": 2299.0,
+          "latest": 3499
+        },
+        {
+          "count": 5,
+          "running_mean": 1999.0,
+          "latest": 799
+        }
+      ],
+      "_sample_rows": [
+        {
+          "Order ID": "UT-100001",
+          "Order Date": "2024-10-01",
+          "Customer ID": "CUST_10001",
+          "Type": "New",
+          "SKU": "TOP-CAS-M",
+          "Category": "Tops",
+          "Product Name": "Classic Cotton Tee",
+          "Unit Price": 1299,
+          "Qty": 2,
+          "Total": 2598,
+          "Discount Code": null,
+          "Disc %": 0,
+          "Payment": "UPI",
+          "Source": "Website",
+          "City": "Mumbai",
+          "State": "Maharashtra",
+          "Warehouse": "Mumbai",
+          "Del Date": "2024-10-05",
+          "Status": "Delivered",
+          "Return?": "No",
+          "Reason": null,
+          "Ret Rec": null,
+          "Refund": "Not Applicable"
+        },
+        {
+          "Order ID": "UT-100002",
+          "Order Date": "2024-10-01",
+          "Customer ID": "CUST_10002",
+          "Type": "Returning",
+          "SKU": "DRS-FRM-S",
+          "Category": "Dresses",
+          "Product Name": "Floral Midi Dress",
+          "Unit Price": 2499,
+          "Qty": 1,
+          "Total": 2499,
+          "Discount Code": "DIWALI20",
+          "Disc %": 20,
+          "Payment": "Credit Card",
+          "Source": "Mobile App",
+          "City": "Delhi",
+          "State": "Delhi",
+          "Warehouse": "Delhi",
+          "Del Date": "2024-10-04",
+          "Status": "Delivered",
+          "Return?": "Yes",
+          "Reason": "Size Issue",
+          "Ret Rec": "2024-10-15",
+          "Refund": "Processed"
+        },
+        {
+          "Order ID": "UT-100003",
+          "Order Date": "2024-01-10",
+          "Customer ID": "CUST_10003",
+          "Type": "new",
+          "SKU": "BOT-JNS-L",
+          "Category": "Bottoms",
+          "Product Name": "Slim Fit Jeans",
+          "Unit Price": 1899,
+          "Qty": 1,
+          "Total": 1899,
+          "Discount Code": null,
+          "Disc %": 0,
+          "Payment": "COD",
+          "Source": "Website",
+          "City": "Bangalore",
+          "State": "Karnataka",
+          "Warehouse": "Bangalore",
+          "Del Date": "2024-10-06",
+          "Status": "Delivered",
+          "Return?": "No",
+          "Reason": null,
+          "Ret Rec": null,
+          "Refund": "Not Applicable"
+        },
+        {
+          "Order ID": "UT-100004",
+          "Order Date": "2024-10-01",
+          "Customer ID": "CUST_10004",
+          "Type": "New",
+          "SKU": "OUT-JKT-XL",
+          "Category": "Outerwear",
+          "Product Name": "Denim Jacket",
+          "Unit Price": 3499,
+          "Qty": 1,
+          "Total": 3499,
+          "Discount Code": "FIRST15",
+          "Disc %": 15,
+          "Payment": "Debit Card",
+          "Source": "Instagram Shop",
+          "City": "Chennai",
+          "State": "Tamil Nadu",
+          "Warehouse": "Mumbai",
+          "Del Date": "2024-10-08",
+          "Status": "Delivered",
+          "Return?": "Yes",
+          "Reason": "Quality Defect",
+          "Ret Rec": "2024-10-20",
+          "Refund": "Processed"
+        },
+        {
+          "Order ID": "UT-100005",
+          "Order Date": "2024-10-01",
+          "Customer ID": "CUST_10001",
+          "Type": "New",
+          "SKU": "ACC-SCF-OS",
+          "Category": "Accessories",
+          "Product Name": "Silk Scarf",
+          "Unit Price": 799,
+          "Qty": 3,
+          "Total": 2397,
+          "Discount Code": null,
+          "Disc %": 0,
+          "Payment": "UPI",
+          "Source": "Website",
+          "City": "Mumbai",
+          "State": "Maharashtra",
+          "Warehouse": "Mumbai",
+          "Del Date": "2024-10-06",
+          "Status": "Delivered",
+          "Return?": "No",
+          "Reason": null,
+          "Ret Rec": null,
+          "Refund": "Not Applicable"
+        }
+      ],
+      "_chunk_count": 4
+    }
+  },
+  {
+    "timestamp": "2026-03-26T21:59:17.604000",
+    "user": {
+      "name": "Dhwani Shah",
+      "email": "shahdhwaniiieee@gmail.com",
+      "phone": "8003887010"
+    },
+    "stats": {
+      "error": "No numeric columns found."
+    }
+  },
+  {
+    "timestamp": "2026-03-26T21:59:18.436454",
+    "user": {
+      "name": "Dhwani Shah",
+      "email": "shahdhwaniiieee@gmail.com",
+      "phone": "8003887010"
+    },
+    "stats": {
+      "error": "No numeric columns found."
+    }
+  }
+]

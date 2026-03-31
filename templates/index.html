@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartData — Upload & Validate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <style>
+    .hero-section {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(249,115,22,0.1);
+      border: 1px solid rgba(249,115,22,0.25);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+      width: fit-content;
+      animation: fadeIn 0.5s ease;
+    }
+    .hero-tag-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+    .hero-title {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 700;
+      line-height: 1.15;
+      animation: fadeIn 0.6s ease;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(90deg, var(--accent), var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 420px;
+      animation: fadeIn 0.7s ease;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      animation: fadeIn 0.8s ease;
+    }
+    .hero-stat-item { text-align: center; }
+    .hero-stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .form-card {
+      padding: 32px;
+      animation: slideUp 0.5s ease;
+    }
+    .form-card-header {
+      margin-bottom: 24px;
+    }
+    .form-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .form-card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    .input-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .file-name-display {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--accent);
+      text-align: center;
+      min-height: 18px;
+    }
+    .process-btn-wrap {
+      margin-top: 20px;
+    }
+    .btn-icon { font-size: 14px; }
+    .features-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .feature-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .feature-chip-dot {
+      width: 5px; height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    @media (max-width: 768px) {
+      .hero-section { flex-direction: column; padding: 24px 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- animated background -->
+<div class="bg-gradient"></div>
+
+<!-- toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- navbar -->
+<nav class="navbar">
+  <a href="/" class="navbar-logo">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-text">SmartData</span>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="/" class="active">Home</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+  </ul>
+</nav>
+
+<!-- main -->
+<main class="container">
+  <section class="hero-section">
+    <div class="grid-2" style="gap:48px; align-items:center; width:100%">
+
+      <!-- left — hero text -->
+      <div class="hero-left">
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          Live Data Processing System
+        </div>
+        <h1 class="hero-title">
+          Smart Data<br/>
+          <span class="highlight">Processing &</span><br/>
+          Validation
+        </h1>
+        <p class="hero-desc">
+          Upload your CSV or JSON dataset, validate your inputs,
+          and get instant statistics, KPI cards, and beautiful
+          charts — all powered by Python's pandas and numpy.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">6+</div>
+            <div class="hero-stat-label">Chart Types</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">10+</div>
+            <div class="hero-stat-label">KPI Metrics</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">PDF</div>
+            <div class="hero-stat-label">Export Ready</div>
+          </div>
+        </div>
+        <div class="features-row">
+          <div class="feature-chip"><div class="feature-chip-dot"></div>Regex Validation</div>
+          <div class="feature-chip"><div class="feature-chip-dot"></div>Multi-threading</div>
+          <div class="feature-chip"><div class="feature-chip-dot"></div>JSON Storage</div>
+          <div class="feature-chip"><div class="feature-chip-dot"></div>PDF Reports</div>
+        </div>
+      </div>
+
+      <!-- right — form -->
+      <div class="glass-card form-card">
+        <div class="form-card-header">
+          <div class="form-card-title">Get Started</div>
+          <div class="form-card-sub">Fill in your details and upload a dataset</div>
+        </div>
+
+        <div class="form-grid">
+          <!-- name -->
+          <div class="form-group">
+            <label class="form-label">Full name</label>
+            <div class="input-wrap">
+              <input type="text" id="name" class="form-input"
+                     placeholder="John Doe" autocomplete="off"/>
+              <span class="input-icon" id="nameIcon"></span>
+            </div>
+            <div class="field-feedback" id="nameFeedback"></div>
+          </div>
+
+          <!-- email -->
+          <div class="form-group">
+            <label class="form-label">Email address</label>
+            <div class="input-wrap">
+              <input type="email" id="email" class="form-input"
+                     placeholder="john@example.com"/>
+              <span class="input-icon" id="emailIcon"></span>
+            </div>
+            <div class="field-feedback" id="emailFeedback"></div>
+          </div>
+
+          <!-- phone -->
+          <div class="form-group">
+            <label class="form-label">Phone number</label>
+            <div class="input-wrap">
+              <input type="tel" id="phone" class="form-input"
+                     placeholder="+91 9876543210"/>
+              <span class="input-icon" id="phoneIcon"></span>
+            </div>
+            <div class="field-feedback" id="phoneFeedback"></div>
+          </div>
+
+          <!-- password -->
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="password" class="form-input"
+                     placeholder="Min 8 chars"/>
+              <span class="input-icon" id="passwordIcon"></span>
+            </div>
+            <div class="strength-bar">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <div class="field-feedback" id="passwordFeedback"></div>
+          </div>
+        </div>
+
+        <!-- file upload -->
+        <div class="form-group">
+          <label class="form-label">Dataset (CSV or JSON)</label>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput"
+                   accept=".csv,.json" style="display:none"/>
+            <span class="upload-icon">📂</span>
+            <div class="upload-title">Drop your file here</div>
+            <div class="upload-sub">or click to browse</div>
+            <div class="upload-badge">CSV &nbsp;·&nbsp; JSON</div>
+          </div>
+          <div class="file-name-display" id="fileNameDisplay"></div>
+        </div>
+
+        <!-- process button -->
+        <div class="process-btn-wrap">
+          <button class="btn btn-primary btn-full btn-lg"
+                  id="processBtn" onclick="handleProcess()">
+            <span class="btn-icon">⚡</span>
+            Process Dataset
+          </button>
+        </div>
+
+        <!-- progress bar (hidden until processing) -->
+        <div id="progressWrap" class="hidden" style="margin-top:16px">
+          <div class="flex-between mb-8">
+            <span style="font-size:12px;color:var(--text-muted)">Processing...</span>
+            <span style="font-size:12px;color:var(--accent)" id="progressPct">0%</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="progressBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- log box (hidden until processing) -->
+        <div id="logWrap" class="hidden" style="margin-top:14px">
+          <div class="log-box" id="logBox"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

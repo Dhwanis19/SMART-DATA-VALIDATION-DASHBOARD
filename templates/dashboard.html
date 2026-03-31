@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartData — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #120f0a;
+      color: #f0ebe3;
+      min-height: 100vh;
+    }
+
+    /* warm ambient background */
+    .bg-ambient {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 40% at 15% 10%,  rgba(249,115,22,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 85% 80%,  rgba(245,158,11,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse 80% 60% at 50% 50%,  rgba(30,15,5,0.8)     0%, transparent 100%);
+    }
+
+    /* navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+      background: rgba(18,15,10,0.9);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(249,115,22,0.1);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      box-shadow: 0 0 16px rgba(249,115,22,0.35);
+    }
+
+    .nav-logo-text {
+      font-family: 'Sora', sans-serif;
+      font-size: 15px; font-weight: 600;
+      background: linear-gradient(90deg, #f97316, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-right {
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 7px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      color: rgba(240,235,227,0.6);
+      font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(249,115,22,0.1);
+      border-color: rgba(249,115,22,0.25);
+      color: #f97316;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-color: transparent; color: white;
+      box-shadow: 0 2px 12px rgba(249,115,22,0.3);
+    }
+
+    .nav-btn.primary:hover {
+      box-shadow: 0 4px 20px rgba(249,115,22,0.45);
+      transform: translateY(-1px);
+    }
+
+    /* main layout */
+    .main-wrap {
+      position: relative; z-index: 1;
+      max-width: 1280px; margin: 0 auto;
+      padding: 28px 28px 60px;
+    }
+
+    /* page header */
+    .page-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px; flex-wrap: wrap; gap: 16px;
+    }
+
+    .page-header-left {}
+
+    .page-eyebrow {
+      font-size: 11px; font-weight: 500;
+      color: #f97316; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .eyebrow-dot {
+      width: 5px; height: 5px; background: #f97316;
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%,100% { opacity:1; transform:scale(1);   }
+      50%      { opacity:.4; transform:scale(0.7); }
+    }
+
+    .page-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 26px; font-weight: 600;
+      color: #f0ebe3; line-height: 1.2;
+    }
+
+    .page-title span {
+      background: linear-gradient(90deg, #f97316, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-sub {
+      font-size: 12px; color: rgba(240,235,227,0.4);
+      margin-top: 5px;
+    }
+
+    /* no data state */
+    .no-data-state {
+      text-align: center; padding: 80px 24px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px; margin-top: 20px;
+    }
+
+    .no-data-icon { font-size: 52px; margin-bottom: 16px; }
+
+    .no-data-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 20px; font-weight: 600; margin-bottom: 8px;
+    }
+
+    .no-data-sub {
+      font-size: 13px; color: rgba(240,235,227,0.4);
+      margin-bottom: 24px;
+    }
+
+    /* KPI strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px,1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+
+    .kpi-tile {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 18px 16px;
+      position: relative; overflow: hidden;
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+
+    .kpi-tile:hover {
+      background: rgba(249,115,22,0.06);
+      border-color: rgba(249,115,22,0.2);
+      transform: translateY(-2px);
+    }
+
+    .kpi-tile::after {
+      content: '';
+      position: absolute; bottom: -10px; right: -10px;
+      width: 55px; height: 55px;
+      background: radial-gradient(circle, rgba(249,115,22,0.12), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .kpi-tag {
+      font-size: 10px; font-weight: 500;
+      color: rgba(240,235,227,0.35);
+      text-transform: uppercase; letter-spacing: 0.07em;
+      margin-bottom: 10px;
+    }
+
+    .kpi-num {
+      font-family: 'Sora', sans-serif;
+      font-size: 26px; font-weight: 600;
+      color: #f0ebe3; line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .kpi-hint {
+      font-size: 11px; color: #f97316; font-weight: 500;
+    }
+
+    /* action strip */
+    .action-strip {
+      display: flex; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 24px;
+    }
+
+    .act-btn {
+      padding: 9px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 9px;
+      color: rgba(240,235,227,0.65);
+      font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+
+    .act-btn:hover, .act-btn.active {
+      background: rgba(249,115,22,0.1);
+      border-color: rgba(249,115,22,0.3);
+      color: #f97316;
+    }
+
+    /* section headers */
+    .sec-head {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sec-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 15px; font-weight: 600;
+      color: #f0ebe3; white-space: nowrap;
+    }
+
+    .sec-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(249,115,22,0.2), transparent);
+    }
+
+    /* charts grid */
+    .charts-area {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px,1fr));
+      gap: 18px; margin-bottom: 24px;
+    }
+
+    .chart-tile {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .chart-tile:hover {
+      border-color: rgba(249,115,22,0.2);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    .chart-tile-head {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .chart-tile-title {
+      font-size: 13px; font-weight: 500;
+      color: #f0ebe3;
+    }
+
+    .chart-type-tag {
+      font-size: 10px; font-weight: 500;
+      padding: 3px 9px; border-radius: 20px;
+      background: rgba(249,115,22,0.1);
+      color: #f97316;
+      border: 1px solid rgba(249,115,22,0.2);
+    }
+
+    .chart-tile-body { padding: 12px; }
+
+    .chart-tile-body img {
+      width: 100%; border-radius: 8px; display: block;
+    }
+
+    /* col stats grid */
+    .col-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+
+    .col-stat-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 16px;
+      transition: all 0.2s;
+    }
+
+    .col-stat-card:hover {
+      border-color: rgba(249,115,22,0.2);
+      background: rgba(249,115,22,0.04);
+    }
+
+    .col-stat-name {
+      font-size: 12px; font-weight: 600;
+      color: #f97316; margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .col-stat-row {
+      display: flex; justify-content: space-between;
+      align-items: center; padding: 3px 0;
+    }
+
+    .col-stat-label {
+      font-size: 11px; color: rgba(240,235,227,0.35);
+    }
+
+    .col-stat-val {
+      font-size: 12px; font-weight: 500;
+      color: #f0ebe3;
+    }
+
+    /* data table */
+    .table-wrap { overflow-x: auto; }
+
+    .d-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .d-table th {
+      padding: 10px 14px; text-align: left;
+      font-size: 10px; font-weight: 600;
+      color: rgba(240,235,227,0.3);
+      text-transform: uppercase; letter-spacing: 0.07em;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      white-space: nowrap;
+    }
+
+    .d-table td {
+      padding: 10px 14px;
+      color: rgba(240,235,227,0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      transition: all 0.15s;
+    }
+
+    .d-table tr:hover td {
+      background: rgba(249,115,22,0.04);
+      color: #f0ebe3;
+    }
+
+    /* panel cards */
+    .panel-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: #f0ebe3; margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 11px; color: rgba(240,235,227,0.35);
+      margin-bottom: 16px;
+    }
+
+    .clean-btns {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 10px; align-items: flex-end;
+    }
+
+    .f-group { display: flex; flex-direction: column; gap: 5px; }
+    .f-label { font-size: 11px; color: rgba(240,235,227,0.4); }
+
+    .f-input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px; padding: 9px 12px;
+      color: #f0ebe3; font-size: 12px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none; width: 100%;
+      transition: all 0.2s;
+    }
+
+    .f-input:focus {
+      border-color: rgba(249,115,22,0.4);
+      background: rgba(249,115,22,0.05);
+    }
+
+    /* sessions list */
+    .session-item {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .session-item:last-child { border: none; }
+
+    .session-dot {
+      width: 8px; height: 8px; background: #f97316;
+      border-radius: 50%; margin-right: 10px; flex-shrink: 0;
+    }
+
+    .session-name {
+      font-size: 13px; font-weight: 500;
+      color: #f0ebe3;
+    }
+
+    .session-meta {
+      font-size: 11px; color: rgba(240,235,227,0.35);
+      margin-top: 2px;
+    }
+
+    .tag-pill {
+      font-size: 10px; font-weight: 500;
+      padding: 3px 10px; border-radius: 20px;
+      background: rgba(249,115,22,0.1);
+      color: #f97316;
+      border: 1px solid rgba(249,115,22,0.2);
+    }
+
+    /* result messages */
+    .result-msg {
+      font-size: 12px; color: rgba(240,235,227,0.5);
+      margin-top: 12px; padding: 10px 14px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px; border-left: 3px solid #f97316;
+    }
+
+    /* toast */
+    .toast-container {
+      position: fixed; top: 72px; right: 20px;
+      z-index: 9999; display: flex;
+      flex-direction: column; gap: 8px;
+    }
+
+    .toast {
+      padding: 11px 16px; border-radius: 10px;
+      font-size: 12px; font-weight: 500;
+      backdrop-filter: blur(16px);
+      min-width: 240px;
+      display: flex; align-items: center; gap: 8px;
+      animation: toast-in 0.3s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .toast.success {
+      background: rgba(34,197,94,0.12);
+      border: 1px solid rgba(34,197,94,0.25);
+      color: #86efac;
+    }
+
+    .toast.error {
+      background: rgba(239,68,68,0.12);
+      border: 1px solid rgba(239,68,68,0.25);
+      color: #fca5a5;
+    }
+
+    .toast.info {
+      background: rgba(249,115,22,0.12);
+      border: 1px solid rgba(249,115,22,0.25);
+      color: #fdba74;
+    }
+
+    @keyframes toast-in {
+      from { transform: translateX(100%); opacity: 0; }
+      to   { transform: translateX(0);    opacity: 1; }
+    }
+
+    /* fade-in animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.10s; }
+    .delay-3 { animation-delay: 0.15s; }
+    .delay-4 { animation-delay: 0.20s; }
+    .delay-5 { animation-delay: 0.25s; }
+    .delay-6 { animation-delay: 0.30s; }
+
+    .hidden { display: none !important; }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .main-wrap { padding: 20px 16px 40px; }
+      .kpi-strip { grid-template-columns: repeat(2,1fr); }
+      .charts-area { grid-template-columns: 1fr; }
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .page-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-ambient"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- navbar -->
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <span class="nav-logo-text">SmartData</span>
+  </a>
+  <div class="nav-right">
+    <a href="/"           class="nav-btn">Home</a>
+    <a href="/dashboard"  class="nav-btn" style="color:#f97316;border-color:rgba(249,115,22,0.25)">Dashboard</a>
+    <button onclick="toggleTheme()" id="themeToggle"
+            class="nav-btn" style="border:none;font-size:15px;padding:7px 10px">☀️</button>
+  </div>
+</nav>
+
+<!-- main -->
+<div class="main-wrap">
+
+  <!-- page header -->
+  <div class="page-header fade-up">
+    <div class="page-header-left">
+      <div class="page-eyebrow">
+        <div class="eyebrow-dot"></div>
+        Live Analytics
+      </div>
+      <div class="page-title">Analytics <span>Dashboard</span></div>
+      <div class="page-sub" id="dashSubtitle">No dataset loaded yet</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="nav-btn" onclick="loadSessions()">📋 History</button>
+      <button class="nav-btn" onclick="downloadReport()">📄 PDF Report</button>
+      <a href="/" class="nav-btn primary">⬆️ Upload New</a>
+    </div>
+  </div>
+
+  <!-- no data state -->
+  <div id="noDataBanner" class="no-data-state fade-up delay-1">
+    <div class="no-data-icon">📊</div>
+    <div class="no-data-title">No dataset loaded</div>
+    <div class="no-data-sub">
+      Go back to the home page and upload a CSV or JSON file to see your analytics
+    </div>
+    <a href="/" class="nav-btn primary"
+       style="padding:11px 24px;font-size:13px;border-radius:10px;
+              display:inline-flex;align-items:center;gap:8px;text-decoration:none">
+      ⚡ Upload Dataset
+    </a>
+  </div>
+
+  <!-- dashboard content -->
+  <div id="dashContent" class="hidden">
+
+    <!-- KPI strip -->
+    <div class="kpi-strip" id="kpiStrip">
+      <!-- filled by JS -->
+    </div>
+
+    <!-- action strip -->
+    <div class="action-strip fade-up delay-2" id="actionStrip">
+      <button class="act-btn active" onclick="loadCharts()">
+        📊 Generate Charts
+      </button>
+      <button class="act-btn" onclick="togglePanel('cleanPanel')">
+        🧹 Clean Data
+      </button>
+      <button class="act-btn" onclick="togglePanel('filterPanel')">
+        🔍 Filter Data
+      </button>
+      <button class="act-btn" onclick="loadPreview()">
+        👁 Data Preview
+      </button>
+      <button class="act-btn" onclick="loadSessions()">
+        📋 Past Sessions
+      </button>
+    </div>
+
+    <!-- clean panel -->
+    <div id="cleanPanel" class="panel-card hidden fade-up">
+      <div class="panel-title">🧹 Data Cleaning</div>
+      <div class="panel-sub">Choose how to handle missing values in your dataset</div>
+      <div class="clean-btns">
+        <button class="act-btn" onclick="cleanData('mean')">
+          Fill with Mean
+        </button>
+        <button class="act-btn" onclick="cleanData('median')">
+          Fill with Median
+        </button>
+        <button class="act-btn" onclick="cleanData('drop')">
+          Drop Null Rows
+        </button>
+      </div>
+      <div id="cleanResult"></div>
+    </div>
+
+    <!-- filter panel -->
+    <div id="filterPanel" class="panel-card hidden fade-up">
+      <div class="panel-title">🔍 Filter Data</div>
+      <div class="panel-sub">Filter rows by column value</div>
+      <div class="filter-grid">
+        <div class="f-group">
+          <label class="f-label">Column name</label>
+          <input type="text" id="filterColumn"
+                 class="f-input" placeholder="e.g. age"/>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Operator</label>
+          <select id="filterOperator" class="f-input">
+            <option value="equals">Equals</option>
+            <option value="contains">Contains</option>
+            <option value="greater">Greater than</option>
+            <option value="less">Less than</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Value</label>
+          <input type="text" id="filterValue"
+                 class="f-input" placeholder="search value"/>
+        </div>
+        <button class="nav-btn primary"
+                style="padding:9px 18px;border-radius:8px;
+                       font-size:12px;white-space:nowrap"
+                onclick="applyFilter()">
+          Apply
+        </button>
+      </div>
+      <div id="filterResult"></div>
+    </div>
+
+    <!-- charts -->
+    <div id="chartsSection" class="hidden fade-up">
+      <div class="sec-head">
+        <div class="sec-title">Visualizations</div>
+        <div class="sec-line"></div>
+      </div>
+      <div class="charts-area" id="chartsGrid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- column stats -->
+    <div id="colStatsSection" class="hidden fade-up">
+      <div class="sec-head">
+        <div class="sec-title">Column Statistics</div>
+        <div class="sec-line"></div>
+      </div>
+      <div class="col-stats-grid" id="colStatsGrid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- data preview -->
+    <div id="previewSection" class="hidden fade-up">
+      <div class="sec-head">
+        <div class="sec-title">Data Preview</div>
+        <div class="sec-line"></div>
+      </div>
+      <div class="panel-card" style="padding:0;overflow:hidden">
+        <div class="table-wrap" style="padding:4px">
+          <table class="d-table" id="previewTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- session history -->
+    <div id="sessionsSection" class="hidden fade-up">
+      <div class="sec-head">
+        <div class="sec-title">Processing History</div>
+        <div class="sec-line"></div>
+      </div>
+      <div class="panel-card" id="sessionList">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const API = '';
+
+// ── Toast ─────────────────────────────────────────────────────
+function showToast(msg, type='info') {
+  const c = document.getElementById('toastContainer');
+  if (!c) return;
+  const icons = {success:'✅', error:'❌', info:'⚡'};
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${icons[type]||'⚡'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+// ── Theme ─────────────────────────────────────────────────────
+function toggleTheme() {
+  const curr = localStorage.getItem('theme') || 'dark';
+  const next = curr === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', next);
+  document.getElementById('themeToggle').textContent =
+    next === 'dark' ? '☀️' : '🌙';
+}
+
+// ── On load ───────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('theme') || 'dark';
+  const btn   = document.getElementById('themeToggle');
+  if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+
+  const raw = localStorage.getItem('dashboardData');
+  if (raw) {
+    try { loadDashboard(JSON.parse(raw)); }
+    catch(e) { tryFetch(); }
+  } else {
+    tryFetch();
+  }
+});
+
+async function tryFetch() {
+  try {
+    const res  = await fetch(`${API}/api/stats`);
+    const data = await res.json();
+    if (data.success) loadDashboard({ stats: data });
+    else showNoBanner();
+  } catch(e) { showNoBanner(); }
+}
+
+function showNoBanner() {
+  document.getElementById('noDataBanner').classList.remove('hidden');
+  document.getElementById('dashContent').classList.add('hidden');
+}
+
+// ── Build dashboard ───────────────────────────────────────────
+function loadDashboard(data) {
+  document.getElementById('noDataBanner').classList.add('hidden');
+  document.getElementById('dashContent').classList.remove('hidden');
+
+  const stats   = data.stats   || data;
+  const summary = data.summary || {};
+
+  // subtitle
+  const sub = document.getElementById('dashSubtitle');
+  if (sub && summary.filename) {
+    sub.textContent =
+      `${summary.filename}  ·  ${summary.rows||0} rows  ·  ${summary.column_count||0} columns`;
+  }
+
+  buildKPIs(stats, summary);
+  buildColStats(stats);
+  if (data.charts) buildCharts(data.charts);
+}
+
+// ── KPI strip ─────────────────────────────────────────────────
+function buildKPIs(stats, summary) {
+  const cs     = stats.column_stats || {};
+  const first  = Object.keys(cs)[0];
+  const fs     = first ? cs[first] : {};
+
+  const tiles = [
+    { tag:'Total rows',    num: stats.total_rows    || summary.rows            || '—', hint:'records'      },
+    { tag:'Columns',       num: stats.total_cols    || summary.column_count    || '—', hint:'fields'       },
+    { tag:'Numeric cols',  num: stats.numeric_cols  || '—',                            hint:'analysed'     },
+    { tag:'Mean',          num: fs.mean  != null ? fs.mean  : '—',                    hint: first||'—'    },
+    { tag:'Median',        num: fs.median!= null ? fs.median: '—',                    hint:'central value' },
+    { tag:'Std deviation', num: fs.std_dev!=null? fs.std_dev:'—',                     hint:'spread'       },
+  ];
+
+  const strip = document.getElementById('kpiStrip');
+  strip.innerHTML = tiles.map((t,i) => `
+    <div class="kpi-tile fade-up delay-${i+1}">
+      <div class="kpi-tag">${t.tag}</div>
+      <div class="kpi-num">${t.num}</div>
+      <div class="kpi-hint">${t.hint}</div>
+    </div>`
+  ).join('');
+}
+
+// ── Column stats ──────────────────────────────────────────────
+function buildColStats(stats) {
+  const cs = stats.column_stats || {};
+  if (!Object.keys(cs).length) return;
+
+  document.getElementById('colStatsSection').classList.remove('hidden');
+  const grid = document.getElementById('colStatsGrid');
+
+  grid.innerHTML = Object.entries(cs).map(([col,s]) => `
+    <div class="col-stat-card">
+      <div class="col-stat-name">📊 ${col}</div>
+      ${sr('Mean',     s.mean)}
+      ${sr('Median',   s.median)}
+      ${sr('Std dev',  s.std_dev)}
+      ${sr('Min',      s.minimum)}
+      ${sr('Max',      s.maximum)}
+      ${sr('Null %',   (s.null_pct||0) + '%')}
+      ${sr('Outliers', s.outlier_count)}
+    </div>`
+  ).join('');
+}
+
+function sr(label, val) {
+  return `<div class="col-stat-row">
+    <span class="col-stat-label">${label}</span>
+    <span class="col-stat-val">${val ?? '—'}</span>
+  </div>`;
+}
+
+// ── Charts ────────────────────────────────────────────────────
+async function loadCharts() {
+  showToast('Generating charts...', 'info');
+  try {
+    const res  = await fetch(`${API}/api/charts`);
+    const data = await res.json();
+    if (data.success) {
+      buildCharts(data.charts);
+      showToast('Charts ready!', 'success');
+    } else {
+      showToast(data.error || 'No numeric data found', 'error');
+    }
+  } catch(e) {
+    showToast('Chart generation failed', 'error');
+  }
+}
+
+function buildCharts(charts) {
+  if (!charts) return;
+  const section = document.getElementById('chartsSection');
+  const grid    = document.getElementById('chartsGrid');
+  section.classList.remove('hidden');
+
+  const labels = {
+    bar:'Bar Chart', line:'Line Chart', pie:'Pie Chart',
+    histogram:'Histogram', scatter:'Scatter Plot', boxplot:'Boxplot'
+  };
+
+  grid.innerHTML = Object.entries(charts).map(([type, c]) => {
+    if (!c || !c.chart) return '';
+    return `
+      <div class="chart-tile">
+        <div class="chart-tile-head">
+          <div class="chart-tile-title">${labels[type]||type}</div>
+          <span class="chart-type-tag">${type}</span>
+        </div>
+        <div class="chart-tile-body">
+          <img src="data:image/png;base64,${c.chart}" alt="${type}"/>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ── Preview ───────────────────────────────────────────────────
+async function loadPreview() {
+  showToast('Loading preview...', 'info');
+  try {
+    const res  = await fetch(`${API}/api/preview`);
+    const data = await res.json();
+    if (!data.success) { showToast('No data', 'error'); return; }
+
+    document.getElementById('previewSection').classList.remove('hidden');
+    const cols = data.columns || [];
+    const rows = data.preview || [];
+    const tbl  = document.getElementById('previewTable');
+
+    tbl.innerHTML = `
+      <thead>
+        <tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>
+      </thead>
+      <tbody>
+        ${rows.map(r=>`<tr>${cols.map(c=>`<td>${r[c]??''}</td>`).join('')}</tr>`).join('')}
+      </tbody>`;
+    showToast(`${rows.length} rows shown`, 'success');
+  } catch(e) { showToast('Preview failed', 'error'); }
+}
+
+// ── Toggle panel ──────────────────────────────────────────────
+function togglePanel(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('hidden');
+}
+
+// ── Clean data ────────────────────────────────────────────────
+async function cleanData(strategy) {
+  showToast(`Cleaning — ${strategy} strategy...`, 'info');
+  try {
+    const res  = await fetch(`${API}/api/clean`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({strategy})
+    });
+    const data = await res.json();
+    const r    = data.result || data;
+    const el   = document.getElementById('cleanResult');
+    if (el) el.innerHTML = `
+      <div class="result-msg">
+        ✅ Cleaned — removed ${r.removed_rows||0} rows
+        · strategy: <strong>${strategy}</strong>
+        · ${r.actions?.join(' · ') || ''}
+      </div>`;
+    showToast('Cleaning complete!', 'success');
+  } catch(e) { showToast('Cleaning failed', 'error'); }
+}
+
+// ── Filter ────────────────────────────────────────────────────
+async function applyFilter() {
+  const column   = document.getElementById('filterColumn')?.value.trim();
+  const operator = document.getElementById('filterOperator')?.value;
+  const value    = document.getElementById('filterValue')?.value.trim();
+  if (!column || !value) {
+    showToast('Enter column and value!', 'error'); return;
+  }
+  showToast('Filtering...', 'info');
+  try {
+    const res  = await fetch(`${API}/api/filter`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({column, operator, value})
+    });
+    const data = await res.json();
+    const el   = document.getElementById('filterResult');
+    if (data.success) {
+      if (el) el.innerHTML = `
+        <div class="result-msg">
+          ✅ ${data.filtered_rows} of ${data.total_rows} rows matched
+          · column: <strong>${column}</strong>
+          · ${operator}: <strong>${value}</strong>
+        </div>`;
+      showToast(`${data.filtered_rows} rows matched!`, 'success');
+    } else {
+      showToast(data.error || 'Filter failed', 'error');
+    }
+  } catch(e) { showToast('Filter failed', 'error'); }
+}
+
+// ── Sessions ──────────────────────────────────────────────────
+async function loadSessions() {
+  const section = document.getElementById('sessionsSection');
+  const list    = document.getElementById('sessionList');
+  section.classList.remove('hidden');
+  try {
+    const res  = await fetch(`${API}/api/sessions`);
+    const data = await res.json();
+    if (!data.sessions?.length) {
+      list.innerHTML =
+        '<div style="font-size:13px;color:rgba(240,235,227,0.35)">No sessions recorded yet</div>';
+      return;
+    }
+    list.innerHTML = data.sessions.map(s => `
+      <div class="session-item">
+        <div style="display:flex;align-items:center">
+          <div class="session-dot"></div>
+          <div>
+            <div class="session-name">${s.filename||'unnamed'}</div>
+            <div class="session-meta">
+              ${s.rows||0} rows · ${s.column_count||0} cols · ${s.processed_at||''}
+            </div>
+          </div>
+        </div>
+        <span class="tag-pill">${(s.id||'').slice(-6)||'—'}</span>
+      </div>`
+    ).join('');
+    showToast(`${data.total} sessions loaded`, 'info');
+  } catch(e) { showToast('Could not load sessions', 'error'); }
+}
+
+// ── PDF ───────────────────────────────────────────────────────
+async function downloadReport() {
+  showToast('Generating PDF...', 'info');
+  try {
+    const res  = await fetch(`${API}/api/report`);
+    const data = await res.json();
+    if (data.success && data.pdf_b64) {
+      const a    = document.createElement('a');
+      a.href     = `data:application/pdf;base64,${data.pdf_b64}`;
+      a.download = data.filename || 'report.pdf';
+      a.click();
+      showToast('PDF downloaded!', 'success');
+    } else {
+      showToast(data.error || 'PDF failed', 'error');
+    }
+  } catch(e) { showToast('PDF generation failed', 'error'); }
+}
+</script>
+</body>
+</html>
+```
+
