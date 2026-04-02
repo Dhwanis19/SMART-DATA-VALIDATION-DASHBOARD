@@ -45,7 +45,7 @@ class PasswordValidator(BaseValidator):
 
     def error_message(self) -> str:
         return "Password: 8+ chars, 1 uppercase, 1 digit, 1 special char."
-
+ 
 
 @log_decorator
 def validate_all(name, email, phone, password):
