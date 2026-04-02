@@ -103,3 +103,4 @@ def clear_results():
     with _lock:
         _results.clear()
     return {"success": True, "message": "Thread results cleared"}
+#visual
